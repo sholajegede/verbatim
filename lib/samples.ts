@@ -46,7 +46,7 @@ export const SAMPLES: SampleHearing[] = [
     shows: 'The interpreter shortens the alibi and drops the times and places.',
     languages: 'Pidgin and Yorùbá',
     keyterms: ['Oshodi', 'Ikeja'],
-    voices: { counsel: 'anthony', witness: 'tega', interpreter: 'kemi' },
+    voices: { counsel: 'anthony', witness: 'tega', interpreter: 'bisola' },
     turns: [
       { speaker: 'counsel', parts: [en('Where were you on the evening of the fourteenth of March?')] },
       {
@@ -80,7 +80,7 @@ export const SAMPLES: SampleHearing[] = [
     shows: 'The interpreter gets the amount wrong and leaves out what she fears.',
     languages: 'Pidgin and Igbo',
     keyterms: ['naira'],
-    voices: { judge: 'henry', counsel: 'joseph', witness: 'amarachi', interpreter: 'kemi' },
+    voices: { judge: 'henry', counsel: 'joseph', witness: 'amarachi', interpreter: 'bisola' },
     turns: [
       { speaker: 'counsel', parts: [en('The landlord says you have not paid any rent since January. Is that true?')] },
       {
@@ -92,8 +92,8 @@ export const SAMPLES: SampleHearing[] = [
           pcm('if dem throw us comot, where my children go sleep?'),
         ],
       },
-      { speaker: 'interpreter', parts: [en('She says she paid one hundred and fifty thousand naira in January and she has a receipt.')] },
-      { speaker: 'judge', parts: [en('Hand the receipt to the clerk.')] },
+      { speaker: 'interpreter', parts: [en('She says she paid one hundred and fifty thousand naira in January, and she has a receipt.')] },
+      { speaker: 'judge', parts: [en('Show the court the receipt.')] },
       { speaker: 'witness', parts: [pcm('Yes, my lord. Na this one.')] },
       { speaker: 'interpreter', parts: [en('Yes, my lord. This is it.')] },
     ],
@@ -133,7 +133,7 @@ export const SAMPLES: SampleHearing[] = [
     shows: 'A faithful interpretation, checked and passed.',
     languages: 'English, Yorùbá and Pidgin',
     keyterms: [],
-    voices: { counsel: 'anthony', witness: 'olusegun', interpreter: 'kemi' },
+    voices: { counsel: 'anthony', witness: 'olusegun', interpreter: 'bisola' },
     turns: [
       { speaker: 'counsel', parts: [en('How long has your family lived on this land?')] },
       {
