@@ -264,6 +264,9 @@ img, svg, canvas { display: block; max-width: 100%; }
 .empty { padding: 56px 0; text-align: left; color: var(--grey); max-width: 34em; }
 .empty h2 { color: var(--ink); font-size: 26px; margin: 0 0 12px; }
 
+.case-link { margin: 0 0 14px; font-size: 14px; }
+.case-link a { color: var(--ink); }
+
 /* Sample hearings */
 .samples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 20px 0 8px; }
 .sample {

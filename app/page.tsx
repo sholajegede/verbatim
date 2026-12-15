@@ -47,19 +47,25 @@ const CASES = [
     year: 'Supreme Court · 1963',
     title: 'A summary, not the evidence.',
     soft: 'And nothing on the record to show it.',
-    text: 'Two Yorùbá speakers tried in Hausa said their interpreter gave only a summary of the prosecution evidence. On appeal it came out that the interpreters were picked from whoever was available, and the court said that without a record of what was interpreted, the accused could hardly prove what was lost.',
+    text: 'Two Yorùbá speakers tried in Hausa said their interpreter gave only a summary of the prosecution evidence. The record did not show who the interpreters were, and the court said that without a record of the proceedings as interpreted, it is almost impossible for an accused person to prove what was lost. It acquitted them.',
+    case: 'Ajayi Julande v. Zaria Native Authority (1963)',
+    href: 'https://nigerialii.org/akn/ng/judgment/ngsc/1963/45/eng@1963-03-25',
   },
   {
     year: 'Supreme Court · 2020',
     title: 'An interpreter was there.',
     soft: 'The record never says who.',
-    text: 'The record said the charge was read and explained to the accused in his language, but it did not name the interpreter, and the defence argued on appeal that later proceedings did not show one at all.',
+    text: 'The record said the charge was read and explained to the accused in his language, but it did not name the interpreter, and the defence argued on appeal that later proceedings did not show one at all. The court presumed one was there.',
+    case: 'Olanrewaju v. State (2020)',
+    href: 'https://lawcarenigeria.com/olanrewaju-v-state-2020/',
   },
   {
     year: 'Supreme Court · 2022',
     title: 'The evidence was in English.',
     soft: 'He only understood Yorùbá.',
-    text: 'The appellant said no one interpreted the evidence against him from English into Yorùbá, and that the record did not show who translated the charge or whether an interpreter was in court.',
+    text: 'The appellant said no one interpreted the evidence against him from English into Yorùbá, and that the record did not show who translated the charge or whether an interpreter was in court. The court presumed the trial was regular.',
+    case: 'Olatayo v. State (2022)',
+    href: 'https://lawcarenigeria.com/olatayo-v-state-2022/',
   },
 ];
 
@@ -146,6 +152,7 @@ export default function Home() {
                     <span className="soft">{c.soft}</span>
                   </h3>
                   <p>{c.text}</p>
+                  <p className="case-link"><a href={c.href}>{c.case}</a></p>
                   <div className="chips">
                     <span className="chip"><span className="sq" style={{ background: 'var(--warn)' }} /> Interpretation</span>
                     <span className="chip">Record of proceedings</span>
