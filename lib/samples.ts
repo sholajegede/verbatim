@@ -89,7 +89,7 @@ export const SAMPLES: SampleHearing[] = [
           ig('Biko,'),
           pcm('my lord, that one no true. I pay two hundred and fifty thousand naira for January, and the receipt dey my bag.'),
           ig('Chineke m,'),
-          pcm('if dem throw us comot, where my children go sleep?'),
+          pcm('if dem throw us comot, my children no go get place to sleep.'),
         ],
       },
       { speaker: 'interpreter', parts: [en('She says she paid one hundred and fifty thousand naira in January, and she has a receipt.')] },
