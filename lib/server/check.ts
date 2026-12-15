@@ -21,7 +21,12 @@ would note it. Do not list differences of style, tense or person.
 
 verdict: faithful when nothing of substance is lost or added, incomplete when facts were left out
 but nothing was altered, changed when the meaning was altered or something was added.
-note: one plain sentence for the record that says what happened.`;
+note: one plain sentence for the record that says what happened.
+
+Both sides reach you through speech recognition, which can mishear letters and numbers that
+sound alike (G and J, B and P, M and N, fifteen and fifty). When a difference is only that kind
+of sound-alike letter or number, still list it, but say in the note that it may be a mishearing
+and the clerk should play the recording before relying on it.`
 
 const schema = z.object({
   verdict: z.enum(['faithful', 'incomplete', 'changed']),
