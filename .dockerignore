@@ -1,0 +1,9 @@
+node_modules
+.next
+data
+.env*
+!.env.example
+*.md
+!README.md
+docs
+test

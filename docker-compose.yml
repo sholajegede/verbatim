@@ -1,0 +1,26 @@
+# One court building: Verbatim plus its own Postgres, both on this machine.
+# Fill in .env first (copy .env.example), then: docker compose up -d
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: verbatim
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: verbatim
+    volumes:
+      - records:/var/lib/postgresql/data
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on: [db]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://verbatim:${POSTGRES_PASSWORD}@db:5432/verbatim
+      REQUIRE_SIGN_IN: 'true'
+    ports:
+      - '3000:3000'
+
+volumes:
+  records:
