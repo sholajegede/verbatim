@@ -121,8 +121,8 @@ export const SAMPLES: SampleHearing[] = [
       },
       { speaker: 'interpreter', parts: [en('He says he saw the black car hit the okada rider, and the driver was drunk and drove away.')] },
       { speaker: 'officer', parts: [en('Did you see the number plate?')] },
-      { speaker: 'witness', parts: [pcm('I see only the number. E be four, five, eight. The letters, I no fit see am.')] },
-      { speaker: 'interpreter', parts: [en('He saw only the number, four five eight. He could not see the letters.')] },
+      { speaker: 'witness', parts: [pcm('I no fit see the letters, but the number na four hundred and fifty-eight.')] },
+      { speaker: 'interpreter', parts: [en('He could not see the letters, but the number was four hundred and fifty-eight.')] },
     ],
   },
   {
