@@ -23,18 +23,13 @@ verdict: faithful when nothing of substance is lost or added, incomplete when fa
 but nothing was altered, changed when the meaning was altered or something was added.
 note: one plain sentence for the record that says what happened.
 
-Both sides reach you through speech recognition, which can mishear letters and numbers that
-sound alike (G and J, B and P, M and N, fifteen and fifty, thirteen and thirty). When a difference
-is only that kind of sound-alike letter or number, still list it, but say in the note that it may
-be a mishearing and the clerk should play the recording before relying on it. Numbers that sound
-different when spoken (one hundred and fifty against two hundred and fifty) are a real change.
-Mention mishearing or speech recognition in the note only when it applies, never to explain why
-something is not one.
+Numbers, amounts, names and spelled letters that differ are a change. Do not say in the note
+whether a difference could be a mishearing: Verbatim adds that itself where it applies.
 
 Speech recognition also sometimes adds a stray short sound at the very start or end of a turn
 that is not a word the speaker meant (for example "ara", "ira" or "cm" after the last sentence).
 A difference that is only such a stray token is not something the interpreter left out or added:
-do not list it, and mention it in the note instead. A real word, however short, still counts.`
+do not list it; the note may say that a stray sound was left out. A real word, however short, still counts.`
 
 const schema = z.object({
   verdict: z.enum(['faithful', 'incomplete', 'changed']),
@@ -83,5 +78,44 @@ export function settle(check: Check): Check {
   if (added.length || changed.length) verdict = 'changed';
   else if (omitted.length) verdict = 'incomplete';
   else verdict = 'faithful';
-  return { verdict, omitted, added, changed, note: check.note.trim() };
+  let note = check.note.trim();
+  if (changed.some((c) => mayBeMisheard(c.witness, c.interpreter))) {
+    note = `${note} This may be a mishearing, so play the recording before relying on it.`.trim();
+  }
+  return { verdict, omitted, added, changed, note };
+}
+
+// Letters that speech recognition confuses, and the teen and ty numbers (fifteen, fifty).
+const SOUND_ALIKE_LETTERS = ['bp', 'bv', 'dt', 'gj', 'mn', 'fs', 'ei', 'ai', 'ay', 'qu', 'cz'];
+
+const tokens = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/(\d),(?=\d{3})/g, '$1')
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean);
+
+function numbersSoundAlike(a: number, b: number): boolean {
+  while (a % 10 === 0 && b % 10 === 0 && a > 0 && b > 0) {
+    a /= 10;
+    b /= 10;
+  }
+  const [lo, hi] = a < b ? [a, b] : [b, a];
+  return lo >= 13 && lo <= 19 && hi === (lo - 10) * 10;
+}
+
+/**
+ * True when the witness's and interpreter's versions differ only in a sound-alike pair, such as
+ * G for J or fifteen for fifty: a difference the recording should settle before anyone relies on it.
+ */
+export function mayBeMisheard(witness: string, interpreter: string): boolean {
+  const w = tokens(witness);
+  const i = tokens(interpreter);
+  const onlyW = w.filter((t) => !i.includes(t));
+  const onlyI = i.filter((t) => !w.includes(t));
+  if (onlyW.length !== 1 || onlyI.length !== 1) return false;
+  const [x, y] = [onlyW[0]!, onlyI[0]!];
+  if (/^\d+$/.test(x) && /^\d+$/.test(y)) return numbersSoundAlike(Number(x), Number(y));
+  if (x.length === 1 && y.length === 1) return SOUND_ALIKE_LETTERS.some((pair) => pair.includes(x) && pair.includes(y) && x !== y);
+  return false;
 }
