@@ -90,7 +90,8 @@ async function connect(): Promise<Db> {
   let client: Db;
   if (url) {
     const { default: postgres } = await import('postgres');
-    const sql = postgres(url, { max: 5, onnotice: () => undefined });
+    // prepare: false, because hosted Postgres often sits behind a connection pooler that cannot keep prepared statements.
+    const sql = postgres(url, { max: 5, prepare: false, onnotice: () => undefined });
     client = { query: async (text, params = []) => (await sql.unsafe(text, params as never[])) as never };
   } else {
     const { PGlite } = await import('@electric-sql/pglite');
