@@ -105,7 +105,7 @@ export const SAMPLES: SampleHearing[] = [
     court: 'Police station, statement of a witness',
     shows: 'The interpreter adds something the witness never said.',
     languages: 'Pidgin and Hausa',
-    keyterms: ['okada', 'KJA'],
+    keyterms: ['okada'],
     voices: { officer: 'emmanuel', witness: 'aliyu', interpreter: 'peter' },
     turns: [
       { speaker: 'officer', parts: [en('Tell me what you saw at the junction.')] },
@@ -121,8 +121,8 @@ export const SAMPLES: SampleHearing[] = [
       },
       { speaker: 'interpreter', parts: [en('He says he saw the black car hit the okada rider, and the driver was drunk and drove away.')] },
       { speaker: 'officer', parts: [en('Did you see the number plate?')] },
-      { speaker: 'witness', parts: [pcm('I see only the first part. E start with K, J, A. The rest, I no fit see am.')] },
-      { speaker: 'interpreter', parts: [en('He saw only the first part. It started with K, J, A. He could not see the rest.')] },
+      { speaker: 'witness', parts: [pcm('I see only the number. E be four, five, eight. The letters, I no fit see am.')] },
+      { speaker: 'interpreter', parts: [en('He saw only the number, four five eight. He could not see the letters.')] },
     ],
   },
   {
