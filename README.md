@@ -16,14 +16,20 @@ Verbatim makes that part of the record. Each turn is kept as it was spoken, with
 
 ## What it does
 
-- **Who is speaking.** The clerk taps Judge, Counsel, Witness or Interpreter (or presses 1 to 4) and records the turn. Space starts and stops it.
+- **Who is speaking.** The clerk taps Judge, Counsel, Witness, Interpreter or Officer (or presses 1 to 5) and records the turn. Space starts and stops it.
 - **Every line in its own language.** [Plotweaver](https://plotweaver.app) transcribes the turn with timed segments and marks the language of each one, so an answer that moves from English into Pidgin keeps both. Each segment is translated to English from its own language.
 - **The interpreter, checked.** When an interpreter turn comes in, Claude compares it with the witness turn before it and lists what was left out, added or changed. Third person ("he says he was at his shop") and style are not counted as faults. The witness's own words win over the machine translation when the two disagree.
 - **Read back before signing.** Any witness turn, or the whole statement, can be read back in a native Plotweaver voice in the language it was given in.
 - **A record that shows edits.** The record downloads as plain text that ends with a SHA-256 fingerprint of everything above it. Change one character and the fingerprint no longer matches.
-- **Sample hearing.** A short examination in English and Pidgin, voiced by Plotweaver and then sent through the same steps as a real recording. The interpreter shortens the first answer and renders the second one in full.
+- **Sample hearings.** Four short hearings, voiced by Plotweaver and then sent through the same steps as a real recording, so you can see it work without a microphone.
 
-The record lives in the browser tab. The server passes audio to Plotweaver and the check to Claude and stores nothing.
+Without a sign-in, the record lives in the browser tab and the server stores nothing. A signed-in clerk's record is saved to their court after every turn.
+
+![The tenancy sample in Verbatim: the witness answers in Pidgin with Igbo in the same sentence, the interpreter tells the court she paid ₦150,000, and the check flags it](docs/record.png)
+
+In the tenancy sample, the witness says she paid ₦250,000 and the interpreter tells the court ₦150,000. The check lists the changed amount and the parts of her answer that were left out. When the interpreter renders an answer in full, the check says so:
+
+![A faithful check on the next interpreter turn](docs/check-faithful.png)
 
 ## How it works
 
@@ -64,6 +70,10 @@ Set `ADMIN_PASSWORD` and open `/admin`. The registrar adds courtrooms and clerks
 - see who signed in, and who opened, closed, viewed or downloaded each record, in the audit log
 
 When a clerk closes a record, it can be read and exported but never changed. Records are encrypted at rest with AES-256-GCM when `RECORD_KEY` is set.
+
+![A saved record in the court admin, with its fingerprint and the flagged check](docs/admin-record.png)
+
+![Check a record: a downloaded record matched to the saved one](docs/check-a-record.png)
 
 ## Usage
 
