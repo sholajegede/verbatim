@@ -6,7 +6,7 @@ import { EntryRow } from '@/components/entry';
 import { base64ToBytes, checkTurn, closeRecord, play, saveRecord, sendTurn, speak, speakParts } from '@/lib/client/api';
 import { TurnRecorder, MAX_TURN_SECONDS } from '@/lib/client/recorder';
 import { count } from '@/lib/client/visitor';
-import { DEFAULT_TIME_ZONE, elapsed, exportRecord, languageLabel, witnessBefore, type Entry, type Session } from '@/lib/client/record';
+import { DEFAULT_TIME_ZONE, elapsed, exportRecord, languageLabel, readBackLanguage, witnessBefore, type Entry, type Session } from '@/lib/client/record';
 import type { Language } from '@/lib/languages';
 import { SAMPLES, findSample, type SampleHearing } from '@/lib/samples';
 import { CASE_TYPES, SPEAKERS, type CaseType, type Speaker } from '@/lib/types';
@@ -262,8 +262,31 @@ export function RecordApp({ sample, clerk }: Props) {
     [playingId, stopPlayback],
   );
 
+  /** Plays a turn exactly as it was recorded, to settle a word the check flagged. */
+  const playRecording = useCallback(
+    async (entry: Entry) => {
+      const id = `rec-${entry.id}`;
+      if (playingId === id) {
+        stopPlayback();
+        return;
+      }
+      const wav = turnAudio.current.get(entry.id);
+      if (!wav) return;
+      stopPlayback();
+      setPlayingId(id);
+      try {
+        audioEl.current ??= new Audio();
+        await play(wav, audioEl.current);
+      } finally {
+        setPlayingId((current) => (current === id ? null : current));
+      }
+    },
+    [playingId, stopPlayback],
+  );
+
   const witnessTurns = entries.filter((e) => e.speaker === 'witness' && e.heard?.translated);
-  const statementLanguage = witnessTurns[witnessTurns.length - 1]?.heard?.language;
+  const lastWitness = witnessTurns[witnessTurns.length - 1]?.heard;
+  const statementLanguage = lastWitness ? readBackLanguage(lastWitness.languages, lastWitness.language) : undefined;
 
   const readStatement = () => {
     if (!statementLanguage) return;
@@ -510,7 +533,9 @@ export function RecordApp({ sample, clerk }: Props) {
           <div>
             {entries.map((entry) => (
               <EntryRow key={entry.id} entry={entry} playing={playingId === entry.id} onRetry={retry}
-                onReadBack={(e) => e.heard && void readBack(e.id, e.heard.text, e.heard.language)} timeZone={session.timeZone} />
+                onReadBack={(e) => e.heard && void readBack(e.id, e.heard.text, readBackLanguage(e.heard.languages, e.heard.language))}
+                onPlayRecording={turnAudio.current.has(entry.id) ? playRecording : undefined} playingRecording={playingId === `rec-${entry.id}`}
+                timeZone={session.timeZone} />
             ))}
           </div>
         )}

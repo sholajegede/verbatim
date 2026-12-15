@@ -1,4 +1,4 @@
-import { clock, elapsed, languageLabel, speakerLabel, type CheckState, type Entry } from '@/lib/client/record';
+import { clock, elapsed, languageLabel, readBackLanguage, speakerLabel, type CheckState, type Entry } from '@/lib/client/record';
 import type { Check } from '@/lib/types';
 
 const VERDICT: Record<Check['verdict'], string> = {
@@ -71,10 +71,13 @@ interface EntryProps {
   playing?: boolean;
   onReadBack?: (entry: Entry) => void;
   onRetry?: (entry: Entry) => void;
+  /** Plays the turn as it was recorded, when the audio is still in this tab. */
+  onPlayRecording?: (entry: Entry) => void;
+  playingRecording?: boolean;
   timeZone?: string;
 }
 
-export function EntryRow({ entry, playing, onReadBack, onRetry, timeZone }: EntryProps) {
+export function EntryRow({ entry, playing, onReadBack, onRetry, onPlayRecording, playingRecording, timeZone }: EntryProps) {
   const heard = entry.heard;
   return (
     <article className="entry" aria-label={`Turn ${entry.n}, ${speakerLabel(entry.speaker)}`}>
@@ -128,16 +131,28 @@ export function EntryRow({ entry, playing, onReadBack, onRetry, timeZone }: Entr
                 {heard.english}
               </div>
             )}
-            {entry.speaker === 'witness' && heard.translated && onReadBack && (
+            {(onPlayRecording || (entry.speaker === 'witness' && heard.translated && onReadBack)) && (
               <div className="entry-tools">
-                <button
-                  type="button"
-                  className={`tool${playing ? ' playing' : ''}`}
-                  onClick={() => onReadBack(entry)}
-                  aria-label={`Read turn ${entry.n} back in ${languageLabel(heard.language)}`}
-                >
-                  <span className="play" /> {playing ? 'Stop' : `Read back in ${languageLabel(heard.language)}`}
-                </button>
+                {onPlayRecording && (
+                  <button
+                    type="button"
+                    className={`tool${playingRecording ? ' playing' : ''}`}
+                    onClick={() => onPlayRecording(entry)}
+                    aria-label={`Play the recording of turn ${entry.n}`}
+                  >
+                    <span className="play" /> {playingRecording ? 'Stop' : 'Play the recording'}
+                  </button>
+                )}
+                {entry.speaker === 'witness' && heard.translated && onReadBack && (
+                  <button
+                    type="button"
+                    className={`tool${playing ? ' playing' : ''}`}
+                    onClick={() => onReadBack(entry)}
+                    aria-label={`Read turn ${entry.n} back in ${languageLabel(readBackLanguage(heard.languages, heard.language))}`}
+                  >
+                    <span className="play" /> {playing ? 'Stop' : `Read back in ${languageLabel(readBackLanguage(heard.languages, heard.language))}`}
+                  </button>
+                )}
               </div>
             )}
           </>

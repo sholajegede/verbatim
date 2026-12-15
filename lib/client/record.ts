@@ -86,6 +86,11 @@ export function formatRecord(session: Session, entries: Entry[]): string {
 }
 
 /** SHA-256 of the record text. Change one character and it changes. */
+/** The language to read a turn back in: the African language in it, when there is one. */
+export function readBackLanguage(languages: Language[], fallback: Language): Language {
+  return languages.find((l) => l !== 'en') ?? fallback;
+}
+
 export async function fingerprint(text: string): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
