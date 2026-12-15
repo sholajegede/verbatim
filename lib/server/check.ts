@@ -26,7 +26,12 @@ note: one plain sentence for the record that says what happened.
 Both sides reach you through speech recognition, which can mishear letters and numbers that
 sound alike (G and J, B and P, M and N, fifteen and fifty). When a difference is only that kind
 of sound-alike letter or number, still list it, but say in the note that it may be a mishearing
-and the clerk should play the recording before relying on it.`
+and the clerk should play the recording before relying on it.
+
+Speech recognition also sometimes adds a stray short sound at the very start or end of a turn
+that is not a word the speaker meant (for example "ara", "ira" or "cm" after the last sentence).
+A difference that is only such a stray token is not something the interpreter left out or added:
+do not list it, and mention it in the note instead. A real word, however short, still counts.`
 
 const schema = z.object({
   verdict: z.enum(['faithful', 'incomplete', 'changed']),
