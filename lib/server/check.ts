@@ -24,9 +24,11 @@ but nothing was altered, changed when the meaning was altered or something was a
 note: one plain sentence for the record that says what happened.
 
 Both sides reach you through speech recognition, which can mishear letters and numbers that
-sound alike (G and J, B and P, M and N, fifteen and fifty). When a difference is only that kind
-of sound-alike letter or number, still list it, but say in the note that it may be a mishearing
-and the clerk should play the recording before relying on it.
+sound alike (G and J, B and P, M and N, fifteen and fifty, thirteen and thirty). When a difference
+is only that kind of sound-alike letter or number, still list it, but say in the note that it may
+be a mishearing and the clerk should play the recording before relying on it. Numbers that sound
+different when spoken (one hundred and fifty against two hundred and fifty) are a real change:
+do not call them a possible mishearing.
 
 Speech recognition also sometimes adds a stray short sound at the very start or end of a turn
 that is not a word the speaker meant (for example "ara", "ira" or "cm" after the last sentence).
