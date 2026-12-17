@@ -1,0 +1,34 @@
+# Verbatim: full description
+
+Verbatim (https://verbatim.sholajegede.com) is a record of proceedings that keeps every word in the language it was said. It was built by Shola Jegede (https://sholajegede.com) on Plotweaver (https://plotweaver.app).
+
+## The problem
+
+Nigerian courts keep the record in English, but a lot of evidence is given in other languages through an interpreter, and what the interpreter said often never reaches the record. Appeals keep coming back to it:
+
+- Ajayi Julande v. Zaria Native Authority (1963): two Yorùbá speakers tried in Hausa said their interpreter gave only a summary of the prosecution evidence. The Supreme Court said that without a record of the proceedings as interpreted, it is almost impossible for an accused person to prove what was lost. https://nigerialii.org/akn/ng/judgment/ngsc/1963/45/eng@1963-03-25
+- Olanrewaju v. State (2020): the record did not name the interpreter, and the court presumed one was there. https://lawcarenigeria.com/olanrewaju-v-state-2020/
+- Olatayo v. State (2022): the appellant said no one interpreted the evidence into Yorùbá, and the court presumed the trial was regular. https://lawcarenigeria.com/olatayo-v-state-2022/
+
+## What it does
+
+- Who is speaking: the clerk taps Judge, Counsel, Witness, Interpreter or Officer and records the turn.
+- Every line in its own language: Plotweaver transcribes each turn with timed segments and marks the language of each one, so an answer that moves from English into Pidgin keeps both. Each segment is translated to English from its own language.
+- The interpreter, checked: each interpreter turn is compared with the witness turn before it, and the check lists what was left out, added or changed. Third person and style are not counted as faults.
+- Read back before signing: any witness turn, or the whole statement, can be read back in a native Plotweaver voice in the language it was given in.
+- A record that shows edits: the record downloads as plain text ending with a SHA-256 fingerprint of everything above it.
+- Sample hearings: a criminal trial, a tenancy case, a police statement and a land dispute, playable without a microphone.
+
+## Who it is for
+
+- Courts: record of proceedings, with testimony kept as it was said.
+- Police: statements taken in the language the person speaks and read back before signing.
+- Law firms: witness interviews and arbitration where people switch between English and Pidgin, Yorùbá, Hausa or Igbo.
+
+## Running it in a court
+
+A court can run Verbatim on its own machine with Docker, with its own Postgres, so records never leave the building. A registrar adds courtrooms and clerks in an admin, searches records, checks a returned record against the saved one, and sees an audit log. Closed records cannot be changed, and saved records can be encrypted at rest with AES-256-GCM. Speech, translation and read-back use Plotweaver's API; the interpreter check can run on a model inside the building.
+
+## Source code
+
+https://github.com/sholajegede/verbatim

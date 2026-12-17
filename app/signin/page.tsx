@@ -7,7 +7,7 @@ import { ActionForm } from '@/components/forms';
 import { HostedNotice } from '@/components/hosted-notice';
 import { currentClerk } from '@/lib/server/auth';
 
-export const metadata: Metadata = { title: 'Verbatim · Clerk sign in' };
+export const metadata: Metadata = { title: 'Verbatim · Clerk sign in', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
 export default async function SignInPage() {

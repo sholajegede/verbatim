@@ -8,7 +8,12 @@ import { RecordApp } from '@/components/record-app';
 import { currentClerk } from '@/lib/server/auth';
 import { config } from '@/lib/server/config';
 
-export const metadata: Metadata = { title: 'Verbatim · Record of proceedings' };
+export const metadata: Metadata = {
+  title: 'Verbatim · Record of proceedings',
+  description:
+    'Record a hearing turn by turn in Yorùbá, Hausa, Igbo, Pidgin or English, with English beside each line and every interpreter turn checked. Sample hearings play without a microphone.',
+  alternates: { canonical: '/record' },
+};
 export const dynamic = 'force-dynamic';
 
 export default async function RecordPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {

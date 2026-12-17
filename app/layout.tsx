@@ -7,16 +7,42 @@ import '@fontsource/outfit/400.css';
 import '@fontsource/outfit/500.css';
 import '@fontsource/outfit/600.css';
 import './globals.css';
-
-const DESCRIPTION =
-  'Verbatim keeps what witnesses say in Yorùbá, Hausa, Igbo or Pidgin next to its English, checks the interpreter against the witness, and reads the statement back before it is signed.';
+import { SITE } from '@/lib/site';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://verbatim.sholajegede.com'),
-  title: 'Verbatim: every word said in court, on the record',
-  description: DESCRIPTION,
-  openGraph: { title: 'Verbatim', description: DESCRIPTION, type: 'website' },
-  twitter: { card: 'summary_large_image', title: 'Verbatim', description: DESCRIPTION },
+  metadataBase: new URL(SITE.url),
+  title: SITE.title,
+  description: SITE.description,
+  applicationName: SITE.name,
+  authors: [{ name: SITE.author.name, url: SITE.author.url }],
+  creator: SITE.author.name,
+  category: 'legal',
+  keywords: [
+    'court interpreter record Nigeria',
+    'record of proceedings',
+    'court transcription Yoruba',
+    'court transcription Hausa',
+    'court transcription Igbo',
+    'Pidgin transcription',
+    'police statement read back',
+    'interpreter accuracy check',
+  ],
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    url: '/',
+    siteName: SITE.name,
+    locale: 'en_NG',
+    title: 'Verbatim: every word said in court, on the record',
+    description: SITE.description,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    creator: '@wani_shola',
+    title: 'Verbatim: every word said in court, on the record',
+    description: SITE.description,
+  },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#0A1C1F' };

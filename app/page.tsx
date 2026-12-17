@@ -2,6 +2,8 @@ import { createHash } from 'node:crypto';
 import Link from 'next/link';
 import { DotField, HeroArt, Scales, placeShape } from '@/components/art';
 import { Footer, Nav } from '@/components/brand';
+import { JsonLd } from '@/components/json-ld';
+import { SITE } from '@/lib/site';
 import { CheckLines, EntryRow } from '@/components/entry';
 import { formatRecord, type Entry } from '@/lib/client/record';
 import type { Check } from '@/lib/types';
@@ -87,9 +89,34 @@ const USES = [
   },
 ];
 
+const STRUCTURED = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: SITE.name,
+  url: SITE.url,
+  description: SITE.description,
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Any (runs in the browser), or self-hosted with Docker',
+  inLanguage: ['en', 'pcm', 'yo', 'ha', 'ig'],
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'NGN' },
+  audience: USES.map((u) => ({ '@type': 'Audience', audienceType: u.tag })),
+  featureList: [
+    'Keeps each witness turn in the language it was spoken, with English beside it',
+    'Checks the interpreter against the witness and lists what was left out, added or changed',
+    'Reads a statement back to the witness in Yorùbá, Hausa, Igbo, Pidgin or English before it is signed',
+    'Exports the record with a SHA-256 fingerprint so any later change shows',
+    'Runs on a court’s own machine with Docker',
+  ],
+  citation: CASES.map((c) => ({ '@type': 'CreativeWork', name: c.case, url: c.href })),
+  author: { '@type': 'Person', ...SITE.author },
+  codeRepository: SITE.repo,
+};
+
 export default function Home() {
   return (
     <>
+      <JsonLd data={STRUCTURED} />
       <Nav />
       <main>
         <section className="wrap hero">
