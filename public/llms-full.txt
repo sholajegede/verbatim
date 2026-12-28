@@ -31,4 +31,4 @@ A court can run Verbatim on its own machine with Docker, with its own Postgres, 
 
 ## Source code
 
-https://github.com/sholajegede/verbatim
+https://github.com/plotweaver-examples/verbatim

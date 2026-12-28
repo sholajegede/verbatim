@@ -20,5 +20,5 @@ Built by Shola Jegede (https://sholajegede.com) on Plotweaver (https://plotweave
 
 ## Source
 
-- [Code on GitHub](https://github.com/sholajegede/verbatim)
+- [Code on GitHub](https://github.com/plotweaver-examples/verbatim)
 - [Plotweaver](https://plotweaver.app)

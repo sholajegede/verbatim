@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-export const GITHUB = 'https://github.com/sholajegede/verbatim';
+export const GITHUB = 'https://github.com/plotweaver-examples/verbatim';
 
 /** Two lines of a record, the second one checked. */
 export function LogoMark() {
