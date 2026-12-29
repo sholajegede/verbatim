@@ -14,7 +14,7 @@ export function isSpeaker(value: unknown): value is Speaker {
   return typeof value === 'string' && SPEAKERS.some((s) => s.id === value);
 }
 
-/** One stretch of speech with the language Plotweaver heard in it. */
+/** One stretch of speech with the language PlotWeaver heard in it. */
 export interface Segment {
   start: number;
   end: number;

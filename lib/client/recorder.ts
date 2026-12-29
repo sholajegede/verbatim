@@ -16,7 +16,7 @@ registerProcessor('tap', Tap);
 
 /**
  * Records one turn as WAV until the clerk stops it. Browsers record WebM or MP4 by default,
- * which Plotweaver's transcription does not take, so this taps raw samples and writes the WAV.
+ * which PlotWeaver's transcription does not take, so this taps raw samples and writes the WAV.
  */
 export class TurnRecorder {
   #stream: MediaStream | null = null;

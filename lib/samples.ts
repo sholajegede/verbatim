@@ -21,7 +21,7 @@ export interface SampleHearing {
   shows: string;
   languages: string;
   keyterms: string[];
-  /** Plotweaver voice for each speaker. Every built-in voice speaks all five Nigerian languages. */
+  /** PlotWeaver voice for each speaker. Every built-in voice speaks all five Nigerian languages. */
   voices: Partial<Record<Speaker, string>>;
   turns: SampleTurn[];
 }
@@ -33,7 +33,7 @@ const ig = (text: string): Part => ({ language: 'ig', text });
 const ha = (text: string): Part => ({ language: 'ha', text });
 
 /**
- * Four short hearings, voiced by Plotweaver and then run through the same steps as a real
+ * Four short hearings, voiced by PlotWeaver and then run through the same steps as a real
  * recording. Each witness is frightened or worried, and slips from Pidgin into Yorùbá, Igbo or
  * Hausa the way people do when they are, so every turn mixes languages.
  */

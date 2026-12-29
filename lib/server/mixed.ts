@@ -2,7 +2,7 @@ import type { Language } from '@/lib/languages';
 import type { Segment } from '@/lib/types';
 
 /*
- * Plotweaver gives each segment one language. A witness who answers in Pidgin and drops into Igbo
+ * PlotWeaver gives each segment one language. A witness who answers in Pidgin and drops into Igbo
  * ("Biko, my lord…") or Yorùbá ("Ọlọ́run mọ̀") inside the same sentence gets one Pidgin segment, and
  * the Igbo or Yorùbá words come back untranslated. So Pidgin and English segments are split into
  * clauses, and a clause that is plainly Yorùbá, Igbo or Hausa is translated from that language.

@@ -57,7 +57,7 @@ export function createVoice(apiKey: string, fetchFn: typeof fetch = fetch, baseU
       await new Promise((resolve) => setTimeout(resolve, wait * 1000));
       return call(path, init, 1);
     }
-    if (!response.ok) throw new VoiceError(`Plotweaver ${path} failed (${response.status})`, response.status);
+    if (!response.ok) throw new VoiceError(`PlotWeaver ${path} failed (${response.status})`, response.status);
     return response;
   }
 
@@ -68,7 +68,7 @@ export function createVoice(apiKey: string, fetchFn: typeof fetch = fetch, baseU
       body: JSON.stringify({ text, source_language: source, target_language: target }),
     });
     const body = (await response.json()) as { translated_text?: string };
-    if (!body.translated_text) throw new VoiceError('Plotweaver returned no translation', 502);
+    if (!body.translated_text) throw new VoiceError('PlotWeaver returned no translation', 502);
     return body.translated_text;
   }
 
@@ -104,7 +104,7 @@ export function createVoice(apiKey: string, fetchFn: typeof fetch = fetch, baseU
       const response = await call('/transcriptions', { method: 'POST', body: form });
       const raw = (await response.json()) as RawTranscription;
       const read = readTranscription(raw);
-      // Plotweaver gives a segment one language, so Yorùbá, Igbo or Hausa words inside a Pidgin
+      // PlotWeaver gives a segment one language, so Yorùbá, Igbo or Hausa words inside a Pidgin
       // sentence are split out and translated from their own language.
       const segments = read.segments.flatMap(splitMixed);
       const languages = [...new Set([...read.languages, ...segments.map((s) => s.language)])];
@@ -134,7 +134,7 @@ export function createVoice(apiKey: string, fetchFn: typeof fetch = fetch, baseU
   };
 }
 
-/** Turns Plotweaver's response into segments that always carry a language we know. */
+/** Turns PlotWeaver's response into segments that always carry a language we know. */
 export function readTranscription(raw: RawTranscription): Omit<Heard, 'english' | 'translated'> {
   const overall: Language = isLanguage(raw.detected_language) ? raw.detected_language : 'en';
   const text = (raw.text ?? '').trim();

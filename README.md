@@ -17,11 +17,11 @@ Verbatim makes that part of the record. Each turn is kept as it was spoken, with
 ## What it does
 
 - **Who is speaking.** The clerk taps Judge, Counsel, Witness, Interpreter or Officer (or presses 1 to 5) and records the turn. Space starts and stops it.
-- **Every line in its own language.** [Plotweaver](https://plotweaver.app) transcribes the turn with timed segments and marks the language of each one, so an answer that moves from English into Pidgin keeps both. Each segment is translated to English from its own language.
+- **Every line in its own language.** [PlotWeaver](https://plotweaver.app) transcribes the turn with timed segments and marks the language of each one, so an answer that moves from English into Pidgin keeps both. Each segment is translated to English from its own language.
 - **The interpreter, checked.** When an interpreter turn comes in, Claude compares it with the witness turn before it and lists what was left out, added or changed. Third person ("he says he was at his shop") and style are not counted as faults. The witness's own words win over the machine translation when the two disagree.
-- **Read back before signing.** Any witness turn, or the whole statement, can be read back in a native Plotweaver voice in the language it was given in.
+- **Read back before signing.** Any witness turn, or the whole statement, can be read back in a native PlotWeaver voice in the language it was given in.
 - **A record that shows edits.** The record downloads as plain text that ends with a SHA-256 fingerprint of everything above it. Change one character and the fingerprint no longer matches.
-- **Sample hearings.** Four short hearings, voiced by Plotweaver and then sent through the same steps as a real recording, so you can see it work without a microphone.
+- **Sample hearings.** Four short hearings, voiced by PlotWeaver and then sent through the same steps as a real recording, so you can see it work without a microphone.
 
 Without a sign-in, the record lives in the browser tab and the server stores nothing. A signed-in clerk's record is saved to their court after every turn.
 
@@ -35,17 +35,17 @@ In the tenancy sample, the witness says she paid ₦250,000 and the interpreter 
 
 | Step | Where | What happens |
 | --- | --- | --- |
-| Record a turn | Browser | The microphone is tapped as raw samples and written as 16 kHz WAV, which Plotweaver's transcription accepts. |
+| Record a turn | Browser | The microphone is tapped as raw samples and written as 16 kHz WAV, which PlotWeaver's transcription accepts. |
 | Transcribe | `POST /api/turn` | `POST /v1/transcriptions` with `timestamps=segment`. Names and places typed into the session go in as `keyterms`. |
 | Translate | `POST /api/turn` | Every non-English segment goes to `POST /v1/translations` from its own language. |
 | Check | `POST /api/check` | Claude gets the witness's words as spoken, the machine translation and the interpreter's English, and returns a verdict with what was left out, added or changed. |
 | Read back | `POST /api/speak` | `POST /v1/speech` in the witness's language. |
 
-Plotweaver's documentation does not describe telling speakers apart, so Verbatim does not guess who spoke: the clerk says so by tapping the speaker, which is also how a court record names each speaker.
+PlotWeaver's documentation does not describe telling speakers apart, so Verbatim does not guess who spoke: the clerk says so by tapping the speaker, which is also how a court record names each speaker.
 
 ## Run it
 
-You need Node 22 or later, a Plotweaver API key and an Anthropic API key.
+You need Node 22 or later, a PlotWeaver API key and an Anthropic API key.
 
 ```bash
 npm install
@@ -96,7 +96,7 @@ What stays in the building and what does not:
 | Part | Where it runs |
 | --- | --- |
 | The app, the saved records, the admin and the audit log | The court's machine |
-| Speech to text, translation and read-back | Plotweaver's API. The audio of each turn is sent to it. Set `PLOTWEAVER_BASE_URL` if Plotweaver runs a copy for you elsewhere |
+| Speech to text, translation and read-back | PlotWeaver's API. The audio of each turn is sent to it. Set `PLOTWEAVER_BASE_URL` if PlotWeaver runs a copy for you elsewhere |
 | The interpreter check | Anthropic by default. Set `CHECK_PROVIDER=openai-compatible` and `CHECK_BASE_URL` to run it on a model inside the building instead |
 
 ## Settings
@@ -104,7 +104,7 @@ What stays in the building and what does not:
 | Variable | What it is for |
 | --- | --- |
 | `PLOTWEAVER_API_KEY` | Transcription, translation and read-back |
-| `PLOTWEAVER_BASE_URL` | Another address for the Plotweaver API |
+| `PLOTWEAVER_BASE_URL` | Another address for the PlotWeaver API |
 | `ANTHROPIC_API_KEY` | Checking the interpreter against the witness |
 | `CHECK_PROVIDER`, `CHECK_BASE_URL`, `CHECK_MODEL`, `CHECK_API_KEY` | Running the check on your own model |
 | `ADMIN_PASSWORD` | The registrar's password for `/admin` |

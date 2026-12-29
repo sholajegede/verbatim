@@ -7,6 +7,7 @@ import { SITE } from '@/lib/site';
 import { CheckLines, EntryRow } from '@/components/entry';
 import { formatRecord, type Entry } from '@/lib/client/record';
 import type { Check } from '@/lib/types';
+import { PlotWeaverLogo } from '@/components/plotweaver-brand';
 
 // What a checked turn looks like. The words come from the sample hearing in the app.
 const T0 = Date.UTC(2026, 2, 16, 9, 14, 2);
@@ -152,7 +153,7 @@ export default function Home() {
             </div>
             <div className="strip-col">
               <p className="mono">Speech AI by</p>
-              <div className="dash-box built-on">Plotweaver</div>
+              <div className="dash-box built-on"><PlotWeaverLogo /></div>
             </div>
           </div>
         </div>
@@ -229,7 +230,7 @@ export default function Home() {
                     <span className="soft">it was spoken in.</span>
                   </h3>
                   <p>
-                    Plotweaver hears English, Pidgin, Yorùbá, Hausa and Igbo, even mixed in one answer, and marks the language
+                    PlotWeaver hears English, Pidgin, Yorùbá, Hausa and Igbo, even mixed in one answer, and marks the language
                     of each stretch with its time. Each stretch is translated from its own language.
                   </p>
                 </div>
@@ -282,7 +283,7 @@ export default function Home() {
                   </p>
                 </div>
                 <div className="panel">
-                  <div className="panel-head mono"><span>Read back · turn 2</span><span>Plotweaver voice</span></div>
+                  <div className="panel-head mono"><span>Read back · turn 2</span><span>PlotWeaver voice</span></div>
                   <div className="chips" style={{ marginBottom: 18 }}>
                     {['English', 'Pidgin', 'Yorùbá', 'Hausa', 'Igbo'].map((l) => (
                       <span className="chip" key={l} style={l === 'Pidgin' ? { background: 'var(--ink)', color: 'var(--lime)', borderColor: 'var(--ink)' } : undefined}>{l}</span>
@@ -349,7 +350,7 @@ export default function Home() {
               <ul className="band-list">
                 <li><span className="sq" /> Runs in the browser, on a server in the court&apos;s own building</li>
                 <li><span className="sq" /> Records are encrypted, closed records can&apos;t be changed, and every view is logged</li>
-                <li><span className="sq" /> Speech goes to Plotweaver and the check to Claude or a model the court runs</li>
+                <li><span className="sq" /> Speech goes to PlotWeaver and the check to Claude or a model the court runs</li>
               </ul>
             </div>
             <Scales />

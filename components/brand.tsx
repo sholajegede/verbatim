@@ -1,17 +1,11 @@
 import Link from 'next/link';
+import { PlotWeaverLockup, PlotWeaverMark } from './plotweaver-brand';
 
 export const GITHUB = 'https://github.com/plotweaver-examples/verbatim';
 
-/** Two lines of a record, the second one checked. */
+/** The PlotWeaver mark, used wherever Verbatim shows its logo. */
 export function LogoMark() {
-  return (
-    <svg className="logo-mark" viewBox="0 0 22 22" aria-hidden="true">
-      <rect x="0.5" y="0.5" width="21" height="21" fill="#0A1C1F" />
-      <rect x="4" y="6" width="14" height="3" fill="#F2F4F0" />
-      <rect x="4" y="13" width="9" height="3" fill="#C5FF00" />
-      <rect x="15" y="13" width="3" height="3" fill="#F2F4F0" />
-    </svg>
-  );
+  return <PlotWeaverMark className="logo-mark" />;
 }
 
 export function Nav({ app = false, end }: { app?: boolean; end?: React.ReactNode }) {
@@ -19,8 +13,7 @@ export function Nav({ app = false, end }: { app?: boolean; end?: React.ReactNode
     <div className="nav-wrap">
       <nav className="nav wrap" aria-label="Main">
         <Link className="logo" href="/">
-          <LogoMark />
-          Verbatim
+          <PlotWeaverLockup name="Verbatim" />
         </Link>
         {!app && (
           <div className="nav-links">
@@ -64,7 +57,7 @@ export function Footer() {
           </div>
           <div>
             <h4>Built on</h4>
-            <a href="https://plotweaver.app">Plotweaver speech AI</a>
+            <a href="https://plotweaver.app">PlotWeaver speech AI</a>
             <a href="https://www.anthropic.com/claude">Claude</a>
           </div>
           <div>
@@ -89,7 +82,7 @@ export function Footer() {
           </text>
         </svg>
         <div className="footer-base mono">
-          <span>A Plotweaver demo by Shola Jegede</span>
+          <span>A PlotWeaver demo by Shola Jegede</span>
           <span>Runs on the court&apos;s own server</span>
         </div>
       </div>

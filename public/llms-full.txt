@@ -1,6 +1,6 @@
 # Verbatim: full description
 
-Verbatim (https://verbatim.sholajegede.com) is a record of proceedings that keeps every word in the language it was said. It was built by Shola Jegede (https://sholajegede.com) on Plotweaver (https://plotweaver.app).
+Verbatim (https://verbatim.sholajegede.com) is a record of proceedings that keeps every word in the language it was said. It was built by Shola Jegede (https://sholajegede.com) on PlotWeaver (https://plotweaver.app).
 
 ## The problem
 
@@ -13,9 +13,9 @@ Nigerian courts keep the record in English, but a lot of evidence is given in ot
 ## What it does
 
 - Who is speaking: the clerk taps Judge, Counsel, Witness, Interpreter or Officer and records the turn.
-- Every line in its own language: Plotweaver transcribes each turn with timed segments and marks the language of each one, so an answer that moves from English into Pidgin keeps both. Each segment is translated to English from its own language.
+- Every line in its own language: PlotWeaver transcribes each turn with timed segments and marks the language of each one, so an answer that moves from English into Pidgin keeps both. Each segment is translated to English from its own language.
 - The interpreter, checked: each interpreter turn is compared with the witness turn before it, and the check lists what was left out, added or changed. Third person and style are not counted as faults.
-- Read back before signing: any witness turn, or the whole statement, can be read back in a native Plotweaver voice in the language it was given in.
+- Read back before signing: any witness turn, or the whole statement, can be read back in a native PlotWeaver voice in the language it was given in.
 - A record that shows edits: the record downloads as plain text ending with a SHA-256 fingerprint of everything above it.
 - Sample hearings: a criminal trial, a tenancy case, a police statement and a land dispute, playable without a microphone.
 
@@ -27,7 +27,7 @@ Nigerian courts keep the record in English, but a lot of evidence is given in ot
 
 ## Running it in a court
 
-A court can run Verbatim on its own machine with Docker, with its own Postgres, so records never leave the building. A registrar adds courtrooms and clerks in an admin, searches records, checks a returned record against the saved one, and sees an audit log. Closed records cannot be changed, and saved records can be encrypted at rest with AES-256-GCM. Speech, translation and read-back use Plotweaver's API; the interpreter check can run on a model inside the building.
+A court can run Verbatim on its own machine with Docker, with its own Postgres, so records never leave the building. A registrar adds courtrooms and clerks in an admin, searches records, checks a returned record against the saved one, and sees an audit log. Closed records cannot be changed, and saved records can be encrypted at rest with AES-256-GCM. Speech, translation and read-back use PlotWeaver's API; the interpreter check can run on a model inside the building.
 
 ## Source code
 

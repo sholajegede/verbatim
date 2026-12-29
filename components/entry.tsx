@@ -100,7 +100,7 @@ export function EntryRow({ entry, playing, onReadBack, onRetry, onPlayRecording,
 
         {entry.status === 'working' && (
           <p className="working">
-            <span className="dots"><i /><i /><i /></span> Transcribing with Plotweaver
+            <span className="dots"><i /><i /><i /></span> Transcribing with PlotWeaver
           </p>
         )}
         {entry.status === 'error' && (

@@ -342,7 +342,7 @@ export function RecordApp({ sample, clerk }: Props) {
     }
   };
 
-  /** Voices a sample hearing with Plotweaver and runs each turn through the real steps. */
+  /** Voices a sample hearing with PlotWeaver and runs each turn through the real steps. */
   const runSample = useCallback(
     async (hearing: SampleHearing) => {
       if (running || recording) return;
@@ -525,7 +525,7 @@ export function RecordApp({ sample, clerk }: Props) {
               </p>
               <p>
                 To see it work first, open the <button type="button" className="linklike" onClick={() => setShowSamples(true)}>sample hearings</button>.
-                Plotweaver voices them and they go through the same steps.
+                PlotWeaver voices them and they go through the same steps.
               </p>
             </div>
           )

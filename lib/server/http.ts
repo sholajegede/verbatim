@@ -11,7 +11,7 @@ export function failFrom(error: unknown, step: string): Response {
   if (error instanceof ConfigError) return fail(500, error.message);
   console.error(`${step} failed:`, error);
   if (error instanceof VoiceError) {
-    return fail(error.status === 429 ? 503 : 502, 'Plotweaver is busy. Try again in a moment.');
+    return fail(error.status === 429 ? 503 : 502, 'PlotWeaver is busy. Try again in a moment.');
   }
   if (APICallError.isInstance(error)) {
     const busy = error.statusCode === 429 || error.statusCode === 529;
