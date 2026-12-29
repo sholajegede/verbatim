@@ -24,14 +24,14 @@ export function PlotWeaverWordmark({ className = 'pw-wordmark' }: { className?: 
   );
 }
 
-/** "<mark> App name  by PlotWeaver". Size follows the parent's font size. */
-export function PlotWeaverLockup({ name, markColor }: { name: string; markColor?: string }) {
+/** "App name  by [PlotWeaver logo]": the app's name first, then a small "by" and the full logo, unchanged. Size follows the parent's font size. */
+export function PlotWeaverLockup({ name }: { name: string }) {
   return (
     <span className="pw-lockup">
-      <PlotWeaverMark color={markColor} />
       <span className="pw-name">{name}</span>
       <span className="pw-by">
-        by <PlotWeaverWordmark />
+        <span className="pw-by-word">by</span>
+        <PlotWeaverLogo className="pw-by-logo" />
       </span>
     </span>
   );

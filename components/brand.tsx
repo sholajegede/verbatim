@@ -1,12 +1,7 @@
 import Link from 'next/link';
-import { PlotWeaverLockup, PlotWeaverMark } from './plotweaver-brand';
+import { PlotWeaverLockup } from './plotweaver-brand';
 
 export const GITHUB = 'https://github.com/plotweaver-examples/verbatim';
-
-/** The PlotWeaver mark, used wherever Verbatim shows its logo. */
-export function LogoMark() {
-  return <PlotWeaverMark className="logo-mark" />;
-}
 
 export function Nav({ app = false, end }: { app?: boolean; end?: React.ReactNode }) {
   return (
