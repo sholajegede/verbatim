@@ -1,6 +1,6 @@
 # Verbatim: full description
 
-Verbatim (https://verbatim.sholajegede.com) is a record of proceedings that keeps every word in the language it was said. It was built by Shola Jegede (https://sholajegede.com) on PlotWeaver (https://plotweaver.app).
+Verbatim (https://plotweaver-verbatim.vercel.app) is a record of proceedings that keeps every word in the language it was said. It was built by Shola Jegede (https://sholajegede.com) on PlotWeaver (https://plotweaver.app).
 
 ## The problem
 

@@ -1,6 +1,6 @@
 /** One place for the facts the page, previews and crawler files repeat. */
 export const SITE = {
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://verbatim.sholajegede.com',
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://plotweaver-verbatim.vercel.app',
   name: 'Verbatim',
   title: 'Verbatim: every word said in court, on the record',
   description:

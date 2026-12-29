@@ -1,14 +1,14 @@
 # Verbatim
 
-> Verbatim is a free record of proceedings for Nigerian courts, police stations and law firms that keeps every word in the language it was said. A witness answers in Yorùbá, Hausa, Igbo or Pidgin, the interpreter gives the court an English version, and Verbatim puts both on the record, checks the interpreter's English against what the witness actually said, and reads the statement back to the witness in their own language before it is signed. It runs in the browser at https://verbatim.sholajegede.com, or on a court's own machine with Docker.
+> Verbatim is a free record of proceedings for Nigerian courts, police stations and law firms that keeps every word in the language it was said. A witness answers in Yorùbá, Hausa, Igbo or Pidgin, the interpreter gives the court an English version, and Verbatim puts both on the record, checks the interpreter's English against what the witness actually said, and reads the statement back to the witness in their own language before it is signed. It runs in the browser at https://plotweaver-verbatim.vercel.app, or on a court's own machine with Docker.
 
 Built by Shola Jegede (https://sholajegede.com) on PlotWeaver (https://plotweaver.app), the voice AI platform for African languages. PlotWeaver transcribes, translates and reads back; Claude, or a model the court runs itself, checks the interpreter.
 
 ## Use it
 
-- [Verbatim](https://verbatim.sholajegede.com): what it does and why
-- [Record of proceedings](https://verbatim.sholajegede.com/record): record a hearing, or play one of four sample hearings without a microphone
-- [Full description for AI assistants](https://verbatim.sholajegede.com/llms-full.txt)
+- [Verbatim](https://plotweaver-verbatim.vercel.app): what it does and why
+- [Record of proceedings](https://plotweaver-verbatim.vercel.app/record): record a hearing, or play one of four sample hearings without a microphone
+- [Full description for AI assistants](https://plotweaver-verbatim.vercel.app/llms-full.txt)
 
 ## Key facts
 

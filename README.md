@@ -2,7 +2,7 @@
 
 A record of proceedings that keeps every word in the language it was said. A witness answers in Yorùbá, Hausa, Igbo or Pidgin, the interpreter gives the court an English version, and Verbatim puts both on the record, checks the interpreter's English against what the witness actually said, and reads the statement back to the witness in their own language before it is signed.
 
-Try it at **[verbatim.sholajegede.com](https://verbatim.sholajegede.com)**. The sample hearing runs without a microphone.
+Try it at **[plotweaver-verbatim.vercel.app](https://plotweaver-verbatim.vercel.app)**. The sample hearing runs without a microphone.
 
 ![How Verbatim works](docs/architecture.png)
 
