@@ -38,7 +38,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    creator: '@wani_shola',
     title: 'Verbatim: every word said in court, on the record',
     description: SITE.description,
   },

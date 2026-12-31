@@ -110,7 +110,7 @@ const STRUCTURED = {
     'Runs on a court’s own machine with Docker',
   ],
   citation: CASES.map((c) => ({ '@type': 'CreativeWork', name: c.case, url: c.href })),
-  author: { '@type': 'Person', ...SITE.author },
+  author: { '@type': 'Organization', ...SITE.author },
   codeRepository: SITE.repo,
 };
 

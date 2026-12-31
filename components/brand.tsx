@@ -57,7 +57,7 @@ export function Footer() {
           </div>
           <div>
             <h4>Made by</h4>
-            <a href="https://sholajegede.com">Shola Jegede</a>
+            <a href="https://plotweaver.app">PlotWeaver</a>
           </div>
         </div>
         <svg className="wordmark" viewBox="0 0 1000 236" aria-hidden="true">
@@ -77,7 +77,7 @@ export function Footer() {
           </text>
         </svg>
         <div className="footer-base mono">
-          <span>A PlotWeaver demo by Shola Jegede</span>
+          <span>A PlotWeaver demo</span>
           <span>Runs on the court&apos;s own server</span>
         </div>
       </div>
