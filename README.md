@@ -17,7 +17,7 @@ Verbatim makes that part of the record. Each turn is kept as it was spoken, with
 ## What it does
 
 - **Who is speaking.** The clerk taps Judge, Counsel, Witness, Interpreter or Officer (or presses 1 to 5) and records the turn. Space starts and stops it.
-- **Every line in its own language.** [PlotWeaver](https://plotweaver.app) transcribes the turn with timed segments and marks the language of each one, so an answer that moves from English into Pidgin keeps both. Each segment is translated to English from its own language.
+- **Every line in its own language.** [PlotWeaver](https://go.plotweaver.app/l/verbatim-github) transcribes the turn with timed segments and marks the language of each one, so an answer that moves from English into Pidgin keeps both. Each segment is translated to English from its own language.
 - **The interpreter, checked.** When an interpreter turn comes in, Claude compares it with the witness turn before it and lists what was left out, added or changed. Third person ("he says he was at his shop") and style are not counted as faults. The witness's own words win over the machine translation when the two disagree.
 - **Read back before signing.** Any witness turn, or the whole statement, can be read back in a native PlotWeaver voice in the language it was given in.
 - **A record that shows edits.** The record downloads as plain text that ends with a SHA-256 fingerprint of everything above it. Change one character and the fingerprint no longer matches.
